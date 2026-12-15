@@ -1,6 +1,10 @@
 {
   "name": "harry-potter-fa",
   "private": true,
+  "scripts": {
+    "server": "vercel dev",
+    "dev": "vercel dev"
+  },
   "dependencies": {
     "nodemailer": "^6.9.14"
   }
