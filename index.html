@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Envio de dados</title>
+  </head>
+  <body bgcolor="black" text="white">
+    <h1 style="text-align: center"><b>Harry Potter Fã</b></h1>
+    <h2 style="text-align: center">
+      <i>
+        Se você é fã de Harry Potter, envie seus dados no final da página para
+        receber informações e ficar atualizado.
+      </i>
+    </h2>
+    <br />
+    <img
+      src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQbr44Sn4-uk3dC5GPEhUMXa-hj_sZ--6Qbx2hpff9egfDAqvhkDebLYmjr&s=10"
+      alt="imagem da série Harry Potter"
+      style="display: block; margin: 0 auto"
+      width="35%"
+      height="auto"
+    /><br />
+    <hr />
+    <h2>Informações</h2>
+    <ul>
+      <li>Receba novidades sobre a série</li>
+      <li>Participe de sorteios exclusivos</li>
+      <li>Tenha acesso a conteúdos especiais</li>
+    </ul>
+    <br />
+    <hr />
+    <h2>Principais Tópicos</h2>
+    <ol>
+      <li>História e personagens</li>
+      <li>Curiosidades e bastidores</li>
+      <li>Eventos e lançamentos</li>
+    </ol>
+    <br />
+    <hr />
+    <h2 style="text-align: center">Tabela de personagens preferidos</h2>
+    <table style="margin: 0 auto; border-collapse: collapse" border="1">
+      <tr>
+        <th>Personagem</th>
+        <th>Casa</th>
+        <th>Habilidade</th>
+      </tr>
+      <tr>
+        <td>Harry Potter</td>
+        <td>Grifinória</td>
+        <td>Feitiços e coragem</td>
+      </tr>
+      <tr>
+        <td>Hermione Granger</td>
+        <td>Grifinória</td>
+        <td>Inteligência e magia</td>
+      </tr>
+      <tr>
+        <td>Ron Weasley</td>
+        <td>Grifinória</td>
+        <td>Loyalty e amizade</td>
+      </tr>
+    </table>
+    <br />
+    <hr />
+
+    <h2 style="text-align: center">Lista de livros da série</h2>
+    <table style="margin: 0 auto; border-collapse: collapse" border="1">
+      <tr>
+        <th>Título</th>
+        <th>Ano de publicação</th>
+      </tr>
+      <tr>
+        <td>Harry Potter e a Pedra Filosofal</td>
+        <td>1997</td>
+      </tr>
+      <tr>
+        <td>Harry Potter e a Câmara Secreta</td>
+        <td>1998</td>
+      </tr>
+      <tr>
+        <td>Harry Potter e o Prisioneiro de Azkaban</td>
+        <td>1999</td>
+      </tr>
+      <tr>
+        <td>Harry Potter e o Cálice de Fogo</td>
+        <td>2000</td>
+      </tr>
+      <tr>
+        <td>Harry Potter e a Ordem da Fênix</td>
+        <td>2003</td>
+      </tr>
+      <tr>
+        <td>Harry Potter e o Enigma do Príncipe</td>
+        <td>2005</td>
+      </tr>
+      <tr>
+        <td>Harry Potter e as Relíquias da Morte</td>
+        <td>2007</td>
+      </tr>
+    </table>
+    <br />
+    <hr />
+    <h2 style="text-align: center">Envie seus dados</h2>
+
+    <form id="form-fa" style="text-align: center">
+      <label for="nome">Nome:</label>
+      <input
+        type="text"
+        id="nome"
+        name="nome"
+        required
+        placeholder="Digite seu nome..."
+      /><br /><br />
+      <label for="email">Email:</label>
+      <input
+        type="email"
+        id="email"
+        name="email"
+        placeholder="Digite seu email..."
+        required
+      /><br /><br />
+      <label for="sexo">Sexo:</label>
+      <input
+        type="radio"
+        id="masculino"
+        name="sexo"
+        value="masculino"
+        required
+      />
+      <label for="masculino">Masculino</label>
+      <input type="radio" id="feminino" name="sexo" value="feminino" required />
+      <label for="feminino">Feminino</label><br /><br />
+
+      <label for="cidade">Cidade</label>
+      <select id="cidade" name="cidade" required>
+        <option value="" disabled selected>Selecione sua cidade</option>
+        <option value="sao_paulo">São Paulo</option>
+        <option value="rio_de_janeiro">Rio de Janeiro</option>
+        <option value="belo_horizonte">Belo Horizonte</option>
+        <option value="curitiba">Curitiba</option>
+        <option value="porto_alegre">Porto Alegre</option></select
+      ><br /><br />
+      <label for="idade">Idade: </label>
+      <input
+        type="number"
+        id="idade"
+        name="idade"
+        min="1"
+        max="120"
+        placeholder="Digite sua idade..."
+        required
+      /><br /><br />
+      <label for="temas">Temas de interesse:</label><br />
+      <input type="checkbox" id="historia" name="temas" value="historia" />
+      <label for="historia">História e personagens</label><br />
+      <input
+        type="checkbox"
+        id="curiosidades"
+        name="temas"
+        value="curiosidades"
+      />
+      <label for="curiosidades">Curiosidades e bastidores</label><br />
+      <input type="checkbox" id="eventos" name="temas" value="  eventos" />
+      <label for="eventos">Eventos e lançamentos</label><br /><br />
+      <label for="mensagem">Sugestões:</label><br />
+      <textarea
+        id="mensagem"
+        name="mensagem"
+        rows="4"
+        cols="50"
+        placeholder="Digite sua mensagem..."
+      ></textarea
+      ><br /><br />
+      <input type="submit" value="Enviar" />
+    </form>
+
+    <script>
+      const form = document.getElementById("form-fa");
+      const statusEl = document.getElementById("status-envio");
+
+      form.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        statusEl.textContent = "Enviando...";
+
+        const formData = new FormData(form);
+        const payload = {
+          nome: formData.get("nome"),
+          email: formData.get("email"),
+          sexo: formData.get("sexo"),
+          cidade: formData.get("cidade"),
+          idade: formData.get("idade"),
+          mensagem: formData.get("mensagem"),
+          temas: formData.getAll("temas"),
+        };
+
+        try {
+          const resp = await fetch("/api/enviar", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload),
+          });
+          const data = await resp.json();
+
+          if (!resp.ok) {
+            statusEl.textContent = data.error || "Erro ao enviar.";
+            return;
+          }
+
+          statusEl.textContent = data.message;
+          form.reset();
+        } catch {
+          statusEl.textContent = "Falha de rede ao enviar o formulário.";
+        }
+      });
+    </script>
+
+    <br />
+    <h2 style="text-align: center">Entre em Contato</h2>
+
+    <p style="text-align: center">E-mail: contato@techacademy.com.br</p>
+
+    <p style="text-align: center">Sugestão de site</p>
+    <p style="text-align: center">
+      <a href="https://www.wizardingworld.com/" target="_blank"
+        >https://www.wizardingworld.com/</a
+      >
+    </p>
+  </body>
+</html>
