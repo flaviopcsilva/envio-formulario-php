@@ -27,9 +27,26 @@ function escapeHtml(str = "") {
     .replace(/"/g, "&quot;");
 }
 
+function limparEnv(valor = "") {
+  return String(valor)
+    .trim()
+    .replace(/^["']|["']$/g, "");
+}
+
 export default async function handler(req, res) {
   if (req.method !== "POST") {
     return res.status(405).json({ error: "Método não permitido." });
+  }
+
+  const mailUser = limparEnv(process.env.MAIL_USERNAME);
+  const mailPass = limparEnv(process.env.MAIL_PASSWORD).replace(/\s+/g, "");
+  const mailTo = limparEnv(process.env.MAIL_TO) || mailUser;
+
+  if (!mailUser || !mailPass) {
+    console.error("Variáveis MAIL_USERNAME ou MAIL_PASSWORD não configuradas.");
+    return res
+      .status(500)
+      .json({ error: "Configuração de e-mail incompleta no servidor." });
   }
 
   const {
@@ -72,15 +89,15 @@ export default async function handler(req, res) {
     port: 587,
     secure: false, // STARTTLS na porta 587
     auth: {
-      user: process.env.MAIL_USERNAME,
-      pass: process.env.MAIL_PASSWORD,
+      user: mailUser,
+      pass: mailPass,
     },
   });
 
   try {
     await transporter.sendMail({
-      from: `"Harry Potter Fã" <${process.env.MAIL_USERNAME}>`,
-      to: process.env.MAIL_TO || process.env.MAIL_USERNAME,
+      from: `"Harry Potter Fã" <${mailUser}>`,
+      to: mailTo,
       cc: `"${nomeLimpo}" <${emailLimpo}>`,
       replyTo: `"${nomeLimpo}" <${emailLimpo}>`,
       subject: `Novo cadastro de fã: ${nomeLimpo}`,
