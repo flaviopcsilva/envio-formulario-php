@@ -97,7 +97,7 @@ export default async function handler(req, res) {
   try {
     await transporter.sendMail({
       from: `"Harry Potter Fã" <${mailUser}>`,
-      to: "flaviopcfake@gmail.com",
+      to: mailTo,
       cc: `"${nomeLimpo}" <${emailLimpo}>`,
       replyTo: `"${nomeLimpo}" <${emailLimpo}>`,
       subject: `Novo cadastro de fã: ${nomeLimpo}`,
